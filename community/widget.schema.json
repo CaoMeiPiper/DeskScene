@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DeskScene declarative widget",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "title", "headline"],
+  "properties": {
+    "version": { "const": 1 },
+    "id": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 24 },
+    "author": { "type": "string", "maxLength": 32 },
+    "glyph": { "enum": ["sparkles", "chart", "sun", "flower", "coffee", "box"] },
+    "headline": { "type": "string", "maxLength": 80 },
+    "caption": { "type": "string", "maxLength": 120 },
+    "footer": { "type": "string", "maxLength": 120 },
+    "alignment": { "enum": ["left", "center"] },
+    "color": { "type": "string", "pattern": "^(#[a-fA-F0-9]{6})?$" }
+  }
+}

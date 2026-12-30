@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "title": "我的里程碑",
+  "author": "DeskScene",
+  "glyph": "coffee",
+  "headline": "{{remaining}} 天",
+  "caption": "{{text}}",
+  "footer": "{{date}}",
+  "alignment": "center"
+}

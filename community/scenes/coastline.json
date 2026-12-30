@@ -1,0 +1,75 @@
+{
+  "format": "deskscene",
+  "version": 1,
+  "name": "海湾晨间",
+  "theme": {
+    "name": "清晨海湾",
+    "art": "lake",
+    "sky": "#75afcb",
+    "haze": "#ffd8c0",
+    "horizon": "#ffe6a0",
+    "peak": "#6999a3",
+    "foot": "#12415e",
+    "panel": "#f6fbff",
+    "text": "#1d3945",
+    "accent": "#137284",
+    "alpha": 84,
+    "radius": 28,
+    "blur": 22,
+    "shadow": 20,
+    "icons": "outline",
+    "font": "system",
+    "motion": true
+  },
+  "wallpaper": true,
+  "layouts": [
+    {
+      "panels": [
+        {
+          "kind": "extension",
+          "title": "当地时间",
+          "x": 0.35,
+          "y": 0.08,
+          "w": 0.3,
+          "h": 0.26,
+          "plugin": {
+            "version": 1,
+            "title": "潮汐时刻",
+            "author": "DeskScene",
+            "glyph": "sun",
+            "headline": "{{time}}",
+            "caption": "{{month}} 月 {{day}} 日　{{weekday}}",
+            "footer": "{{text}}",
+            "alignment": "center"
+          }
+        },
+        {
+          "kind": "files",
+          "title": "今日资料",
+          "x": 0.03,
+          "y": 0.52,
+          "w": 0.28,
+          "h": 0.42,
+          "source": "none",
+          "layout": "list"
+        },
+        {
+          "kind": "tasks",
+          "title": "下一步",
+          "x": 0.34,
+          "y": 0.64,
+          "w": 0.32,
+          "h": 0.3
+        },
+        {
+          "kind": "note",
+          "title": "灵感收集",
+          "x": 0.69,
+          "y": 0.52,
+          "w": 0.28,
+          "h": 0.42
+        }
+      ]
+    }
+  ]
+}

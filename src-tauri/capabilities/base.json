@@ -1,0 +1,6 @@
+{
+  "identifier":"base",
+  "description":"Allow the local UI to listen to events and receive native file drops.",
+  "windows":["main","desk-*"],
+  "permissions":["core:event:allow-listen","core:event:allow-unlisten"]
+}

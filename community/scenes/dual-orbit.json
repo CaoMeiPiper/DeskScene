@@ -1,0 +1,123 @@
+{
+  "format": "deskscene",
+  "version": 1,
+  "name": "双屏星轨",
+  "theme": {
+    "name": "极地深蓝",
+    "art": "orbit",
+    "sky": "#090e2c",
+    "haze": "#102343",
+    "horizon": "#22698d",
+    "peak": "#7488bf",
+    "foot": "#10132b",
+    "panel": "#121f39",
+    "text": "#f4f5fa",
+    "accent": "#7af1db",
+    "alpha": 87,
+    "radius": 18,
+    "blur": 22,
+    "shadow": 20,
+    "icons": "outline",
+    "font": "mono",
+    "motion": true
+  },
+  "wallpaper": true,
+  "layouts": [
+    {
+      "panels": [
+        {
+          "kind": "files",
+          "title": "工程",
+          "x": 0.03,
+          "y": 0.05,
+          "w": 0.24,
+          "h": 0.5,
+          "source": "none",
+          "layout": "list",
+          "category": "folder"
+        },
+        {
+          "kind": "files",
+          "title": "常用工具",
+          "x": 0.03,
+          "y": 0.6,
+          "w": 0.24,
+          "h": 0.32,
+          "source": "pins",
+          "size": 47
+        },
+        {
+          "kind": "extension",
+          "title": "资源",
+          "x": 0.73,
+          "y": 0.05,
+          "w": 0.24,
+          "h": 0.28,
+          "plugin": {
+            "version": 1,
+            "title": "系统一瞥",
+            "author": "DeskScene",
+            "glyph": "chart",
+            "headline": "CPU · {{cpu}}",
+            "caption": "内存 · {{memory}}",
+            "footer": "↓ {{down}}   ↑ {{up}}",
+            "alignment": "left"
+          }
+        },
+        {
+          "kind": "pomodoro",
+          "title": "开发计时",
+          "x": 0.73,
+          "y": 0.38,
+          "w": 0.24,
+          "h": 0.27,
+          "minutes": 40
+        },
+        {
+          "kind": "player",
+          "title": "音乐",
+          "x": 0.73,
+          "y": 0.7,
+          "w": 0.24,
+          "h": 0.22
+        }
+      ]
+    },
+    {
+      "panels": [
+        {
+          "kind": "activity",
+          "title": "贡献记录",
+          "x": 0.03,
+          "y": 0.05,
+          "w": 0.58,
+          "h": 0.4
+        },
+        {
+          "kind": "calendar",
+          "title": "日历",
+          "x": 0.64,
+          "y": 0.05,
+          "w": 0.33,
+          "h": 0.4
+        },
+        {
+          "kind": "tasks",
+          "title": "待验证",
+          "x": 0.03,
+          "y": 0.49,
+          "w": 0.42,
+          "h": 0.46
+        },
+        {
+          "kind": "note",
+          "title": "版本记录",
+          "x": 0.48,
+          "y": 0.49,
+          "w": 0.49,
+          "h": 0.46
+        }
+      ]
+    }
+  ]
+}

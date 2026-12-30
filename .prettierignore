@@ -1,0 +1,9 @@
+dist/
+node_modules/
+src-tauri/gen/
+src-tauri/target/
+test-results/
+.smoke/
+release/
+docs/*NOTICES*
+package-lock.json

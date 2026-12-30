@@ -1,0 +1,38 @@
+{
+  "name": "deskscene",
+  "version": "1.4.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "A local-first desktop organizer with portable scenes for macOS and Windows.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
+    "build": "vue-tsc --noEmit && vite build",
+    "desktop": "tauri dev",
+    "package": "tauri build",
+    "test": "vitest run",
+    "test:ui": "npm run preview:file && playwright test",
+    "test:mac": "bash scripts/smoke-mac.sh",
+    "format": "prettier --write src tests scripts/*.mjs *.ts *.json",
+    "tauri": "tauri",
+    "preview:pets": "node scripts/preview.mjs --pets",
+    "preview:file": "npm run build && node scripts/preview.mjs && npm run preview:pets",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@lucide/vue": "1.96.0",
+    "@tauri-apps/api": "^2.9.0",
+    "vue": "^3.5.29"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tauri-apps/cli": "^2.9.0",
+    "@types/node": "^24",
+    "@vitejs/plugin-vue": "^6",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "vite": "^8",
+    "vitest": "^4",
+    "vue-tsc": "^3"
+  }
+}

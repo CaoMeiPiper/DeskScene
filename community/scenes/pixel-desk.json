@@ -1,0 +1,76 @@
+{
+  "format": "deskscene",
+  "version": 1,
+  "name": "像素茶歇",
+  "theme": {
+    "name": "像素午茶",
+    "art": "pixel",
+    "sky": "#87b1d7",
+    "haze": "#e5cdc2",
+    "horizon": "#f7e2a3",
+    "peak": "#9c7777",
+    "foot": "#473d56",
+    "panel": "#fff7dc",
+    "text": "#43313d",
+    "accent": "#b44e35",
+    "alpha": 96,
+    "radius": 3,
+    "blur": 0,
+    "shadow": 20,
+    "icons": "pixel",
+    "font": "mono",
+    "motion": true
+  },
+  "wallpaper": true,
+  "layouts": [
+    {
+      "panels": [
+        {
+          "kind": "files",
+          "title": "游戏与应用",
+          "x": 0.04,
+          "y": 0.06,
+          "w": 0.24,
+          "h": 0.57,
+          "source": "pins",
+          "size": 53
+        },
+        {
+          "kind": "player",
+          "title": "音乐播放器",
+          "x": 0.04,
+          "y": 0.67,
+          "w": 0.24,
+          "h": 0.25
+        },
+        {
+          "kind": "clock",
+          "title": "现在",
+          "x": 0.72,
+          "y": 0.06,
+          "w": 0.24,
+          "h": 0.29
+        },
+        {
+          "kind": "countdown",
+          "title": "下个假期",
+          "x": 0.72,
+          "y": 0.39,
+          "w": 0.24,
+          "h": 0.31
+        },
+        {
+          "kind": "files",
+          "title": "快捷栏",
+          "x": 0.31,
+          "y": 0.75,
+          "w": 0.65,
+          "h": 0.17,
+          "source": "pins",
+          "layout": "shelf",
+          "size": 38
+        }
+      ]
+    }
+  ]
+}

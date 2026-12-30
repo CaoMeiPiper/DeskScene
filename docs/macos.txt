@@ -1,0 +1,61 @@
+DeskScene for macOS · 1.4.1
+
+支持 Apple 芯片和 Intel Mac，目标系统为 macOS 14 及以上。
+将 DeskScene 拖入「应用程序」后从那里打开。这个本机构建使用临时签名，没有做 Apple 开发者公证。若系统阻止运行，请先核对来源、校验文件或从提供的源码在本机自行构建。
+
+启动与后台
+
+在「偏好设置 → 启动与后台」里启用「开机自动启动」，对当前账户生效，默认关闭。勾选「静默启动」后，系统登录时不会弹出工作台。若还想显示组件和宠物，请开启「启动时显示桌面组件」，并选择上次选中的场景或固定场景。手动启动仍会打开工作台。启动时跳过已绑定的系统图标和窗口排列。
+如需系统批准，请在「系统登录项」中允许 DeskScene。移除应用前请先关闭自启。
+
+节能模式
+
+「偏好设置 → 常规 → 节能模式」默认开启。时钟平时显示到分钟，指针移到时钟上时显示秒数。运行中的番茄钟仍逐秒更新。宠物在两次散步间休息更久，可随时轻抚、互动或手动预览散步。关闭节能模式可以恢复常显秒数和更频繁的散步。
+
+恢复原始桌面
+
+1. 自 1.4.0 起，DeskScene 首次运行时会自动记录可读取的桌面图标和窗口位置。升级到 1.4.1 后会保留已有备份。新出现的项目在首次被 DeskScene 移动前补记。只在本机保存，不备份文件内容或窗口标题。
+2. 点击工作台左侧或菜单栏的「恢复原始桌面」。桌面层会收起，DeskScene 调整过的图标和仍可识别的窗口回到记录位置。不会删除自定义场景。要撤销最近一步，请用「窗口与图标」内的还原按钮。
+3. 「偏好设置 → 原始桌面 → 退出时自动还原」默认关闭。启用后，正常退出应用时自动还原。关闭工作台留在后台、收起桌面层或进程被强制结束时不会触发。
+4. 如果项目未还原，请查看「偏好设置 → 原始桌面」。检查显示器、缩放、自动排列或访问权限，取消窗口最小化后重试。程序无法重新打开已关闭的窗口，也不能找回被删除的文件。卸载前建议先恢复并核对。
+
+首次备份不会主动请求权限。若提示「部分已备份」，请在「窗口与图标」读取桌面图标或扫描窗口，按需授予 Finder 自动化、辅助功能权限，再到「原始桌面」重试。
+
+试用宠物和主题
+
+从「模板与扩展」新建「林间踏石」，小栖、栗栗和点点会沿高低不同的组件散步。打开「桌面宠物 → 预览散步」可立即试走一次。轻柔模式会留出较长的休息时间，活泼模式更常出门。散步结束会自己回家。
+
+已有宠物的场景升级后默认开启「自由散步」和「伙伴互动」，可分别关闭。没有宠物的场景保持原样。安静模式、锁定位置、关闭主题动效或系统减少动态效果时暂停走动。散步只在已应用桌面和全屏预览中运行，布局编辑时保持原位。
+
+选择「桌面宠物 → 新建伙伴时光」，可以先试三只宠物和六个组件。轻点宠物，拖到组件上方停靠，按住 Option 自由放置，按 Esc 取消。启动专注钟，宠物会安静打盹。宠物设置按场景和屏幕保存，支持单独改名、调节节奏和锁定位置。所有行为均在本地运行。
+
+打开「模板与扩展」，选择「浮光看板」新建场景。鼠标在主题缩略图上稍停即可预览，移开或按 Esc 返回，点按应用。拖动时按住 Option 可暂时关闭吸附。在「外观主题」可切换组件材质，调整界面过渡动画。使用主题壁纸或开启主题壁纸后选择本地图片可以看到完整毛玻璃效果。
+
+快速开始
+
+1. 软件先打开工作台，并在已有权限范围内自动记录位置。点击「一键整理」，选择来源，在新场景中预览分类。
+2. 拖动组件标题栏移动分区，拖动边角缩放。选「外观主题」调整配色、透明度、图标或本地壁纸。
+3. 点击「应用到桌面」。主题壁纸会临时遮住系统图标。收起桌面即可撤下这一层，原始文件留在原处。
+4. 从菜单栏或用 Control + Option + D 打开工作台。Control + Option + H 显示或收起桌面层。
+5. 「窗口与图标」中的原生位置调整会影响其他窗口或系统图标，请按需授权。可以在同一页面撤销最近一步。图标自动排列或堆叠可能影响结果。
+6. 本机数据库保存在 ~/Library/Application Support/studio.deskscene.desktop/ 下。备份前先从菜单栏退出 DeskScene，再复制整个目录，注意保护私密内容。
+
+Restore positions
+
+Energy saver is on by default under 偏好设置 → 常规 → 节能模式. Hover the clock to see seconds. Focus timers still show seconds. Pets rest longer between walks.
+
+Since 1.4.0, DeskScene records accessible icon and window positions locally on first launch. Existing backups are preserved. Choose 恢复原始桌面 in the sidebar or menu bar to hide the overlay and restore items DeskScene moved. The original layout is independent of scene history. Automatic restoration on normal quit is off by default. Enable it in 偏好设置 → 原始桌面 → 退出时自动还原. Closing the editor to the menu bar keeps the current arrangement. Reconnect the original display, check access or unminimize an affected window before retrying. Closed windows are never reopened.
+
+Login and background
+
+Choose 偏好设置 → 启动与后台 → 开机自动启动 to opt in for the current account. 静默启动 keeps the editor hidden on login. Enable 启动时显示桌面组件 and select a scene to show widgets and pets. Launching manually opens the editor. Startup skips system icon and window placement rules.
+
+Quick start
+
+Try 模板与扩展 → 林间踏石 for a stepped route. In 桌面宠物 select 预览散步 to start a single visit. 自由散步 controls automatic outings and 伙伴互动 controls greetings. Both default to on for existing pets. Calm mode, a position lock or reduced motion stops roaming. Pets return to their home positions after each outing.
+
+Choose 桌面宠物 → 新建伙伴时光 to try the three companions. Click to pet, drag to perch, hold Option for free placement or press Escape to cancel. Start a focus timer to let them nap. All reactions run locally.
+
+Copy DeskScene to Applications. macOS 14 or later is targeted on Intel and Apple silicon. This local build is ad-hoc signed and has no Apple notarization. Check the package source or build from source if macOS blocks launch.
+
+Choose 一键整理 to organize a folder, then 应用到桌面 to show a scene. Control + Option + D opens the editor and Control + Option + H toggles the desktop layer. System icon positions and app window placement are separate actions under 窗口与图标. Use the restore controls there to undo placement. Quit from the menu bar before copying your local data folder.

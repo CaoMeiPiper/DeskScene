@@ -1,0 +1,109 @@
+{
+  "format": "deskscene",
+  "version": 1,
+  "name": "花间手记",
+  "theme": {
+    "name": "樱花手信",
+    "art": "sakura",
+    "sky": "#969edb",
+    "haze": "#fec8de",
+    "horizon": "#ffe9dd",
+    "peak": "#9583ba",
+    "foot": "#393465",
+    "panel": "#fff4f6",
+    "text": "#563447",
+    "accent": "#9b436b",
+    "font": "round",
+    "icons": "soft",
+    "radius": 29,
+    "alpha": 73,
+    "shadow": 16,
+    "blur": 26,
+    "motion": true
+  },
+  "wallpaper": true,
+  "layouts": [
+    {
+      "panels": [
+        {
+          "kind": "note",
+          "title": "随手记",
+          "x": 0.04,
+          "y": 0.21,
+          "w": 0.285,
+          "h": 0.335
+        },
+        {
+          "kind": "extension",
+          "title": "花间时刻",
+          "x": 0.3575,
+          "y": 0.21,
+          "w": 0.285,
+          "h": 0.335,
+          "plugin": {
+            "title": "花间时刻",
+            "version": 1,
+            "author": "DeskScene",
+            "glyph": "flower",
+            "headline": "{{time}}",
+            "caption": "{{month}} 月 {{day}} 日　{{weekday}}",
+            "footer": "把今天的小事写下来",
+            "alignment": "center"
+          }
+        },
+        {
+          "kind": "stats",
+          "title": "系统监测",
+          "x": 0.675,
+          "y": 0.21,
+          "w": 0.285,
+          "h": 0.335
+        },
+        {
+          "kind": "activity",
+          "title": "贡献日历",
+          "x": 0.04,
+          "y": 0.585,
+          "w": 0.6025,
+          "h": 0.335
+        },
+        {
+          "kind": "countdown",
+          "title": "期待的日子",
+          "x": 0.675,
+          "y": 0.585,
+          "w": 0.285,
+          "h": 0.335
+        }
+      ],
+      "pets": {
+        "enabled": true,
+        "members": ["cat", "panda", "bot"],
+        "size": 112,
+        "mode": "gentle",
+        "linked": true,
+        "fixed": false,
+        "homes": {
+          "cat": {
+            "x": 0.1825,
+            "y": 0.14,
+            "tile": "slot-0",
+            "edge": "top"
+          },
+          "panda": {
+            "x": 0.5,
+            "y": 0.14,
+            "tile": "slot-1",
+            "edge": "top"
+          },
+          "bot": {
+            "x": 0.8175,
+            "y": 0.14,
+            "tile": "slot-2",
+            "edge": "top"
+          }
+        }
+      }
+    }
+  ]
+}

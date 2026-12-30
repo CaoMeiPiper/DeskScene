@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "title": "潮汐时刻",
+  "author": "DeskScene",
+  "glyph": "sun",
+  "headline": "{{time}}",
+  "caption": "{{month}} 月 {{day}} 日　{{weekday}}",
+  "footer": "{{text}}",
+  "alignment": "center"
+}

@@ -1,0 +1,39 @@
+[package]
+name = "deskscene"
+version = "1.4.1"
+description = "A local workspace for your desktop."
+authors = ["DeskScene contributors"]
+edition = "2021"
+license = "MIT"
+default-run = "deskscene"
+
+[features]
+smoke = []
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+cc = "1"
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+serde = {version="1",features= ["derive"] }
+serde_json = "1"
+sysinfo = "0.37"
+rusqlite = { version = "0.37", features = ["bundled"] }
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39.1"
+windows-core = "0.62.2"
+
+[profile.release]
+panic = "abort"
+codegen-units = 8
+strip = true
+lto = "thin"
+opt-level = "s"

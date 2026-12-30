@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "title": "系统一瞥",
+  "author": "DeskScene",
+  "glyph": "chart",
+  "headline": "CPU · {{cpu}}",
+  "caption": "内存 · {{memory}}",
+  "footer": "↓ {{down}}   ↑ {{up}}",
+  "alignment": "left"
+}

@@ -1,0 +1,23 @@
+{
+  "format": "deskscene-theme",
+  "version": 1,
+  "theme": {
+    "name": "红枫书页",
+    "art": "ink",
+    "sky": "#f5e2ce",
+    "haze": "#f2efdd",
+    "horizon": "#e6d4bd",
+    "peak": "#ad9183",
+    "foot": "#4b403e",
+    "panel": "#fffaf2",
+    "text": "#352620",
+    "accent": "#8b3828",
+    "alpha": 90,
+    "radius": 5,
+    "blur": 22,
+    "shadow": 6,
+    "icons": "mono",
+    "font": "serif",
+    "motion": true
+  }
+}

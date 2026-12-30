@@ -1,0 +1,23 @@
+{
+  "format": "deskscene-theme",
+  "version": 1,
+  "theme": {
+    "name": "清晨海湾",
+    "art": "lake",
+    "sky": "#75afcb",
+    "haze": "#ffd8c0",
+    "horizon": "#ffe6a0",
+    "peak": "#6999a3",
+    "foot": "#12415e",
+    "panel": "#f6fbff",
+    "text": "#1d3945",
+    "accent": "#137284",
+    "alpha": 84,
+    "radius": 28,
+    "blur": 22,
+    "shadow": 20,
+    "icons": "outline",
+    "font": "system",
+    "motion": true
+  }
+}

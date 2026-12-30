@@ -1,0 +1,63 @@
+DeskScene for Windows · 1.4.1
+
+安装包会按当前用户安装，创建开始菜单快捷方式。便携包请解压整个文件夹，保持 DeskScene.exe 与 WebView2Loader.dll 在一起，双击 DeskScene.exe 即可启动。两种方式共用本机工作区。发布构建未做 Authenticode 签名。
+
+Intel 和 AMD 处理器请选择 x64，Windows on ARM 设备请选择 ARM64。安装程序会核对 WebView2 运行时。
+运行时下载页 https://developer.microsoft.com/microsoft-edge/webview2/
+
+启动与后台
+
+在「偏好设置 → 启动与后台」里启用「开机自动启动」，对当前账户生效，默认关闭。勾选「静默启动」后，系统登录时不会弹出工作台。若还想显示组件和宠物，请开启「启动时显示桌面组件」，并选择上次选中的场景或固定场景。手动启动仍会打开工作台。启动时跳过已绑定的系统图标和窗口排列。
+Windows 可在「系统启动设置」中单独禁用已登记的启动项。卸载时只清理指向本安装目录的登录命令。移动或删除便携版前先关闭自启。
+
+节能模式
+
+「偏好设置 → 常规 → 节能模式」默认开启。时钟平时显示到分钟，指针移到时钟上时显示秒数。运行中的番茄钟仍逐秒更新。宠物在两次散步间休息更久，可随时轻抚、互动或手动预览散步。关闭节能模式可以恢复常显秒数和更频繁的散步。
+
+恢复原始桌面
+
+1. 自 1.4.0 起，DeskScene 首次运行时会自动记录可读取的桌面图标和窗口位置。升级到 1.4.1 后会保留已有备份。新出现的项目在首次被 DeskScene 移动前补记。只在本机保存，不备份文件内容或窗口标题。
+2. 点击工作台左侧或托盘菜单的「恢复原始桌面」。桌面层会收起，DeskScene 调整过的图标和仍可识别的窗口回到记录位置。不会删除自定义场景。要撤销最近一步，请用「窗口与图标」内的还原按钮。
+3. 「偏好设置 → 原始桌面 → 退出时自动还原」默认关闭。启用后，正常退出应用时自动还原。关闭工作台留在后台、收起桌面层或进程被强制结束时不会触发。
+4. 如果项目未还原，请查看「偏好设置 → 原始桌面」。检查显示器、缩放、自动排列或访问权限，取消窗口最小化后重试。程序无法重新打开已关闭的窗口，也不能找回被删除的文件。卸载前建议先恢复并核对。
+
+试用宠物和主题
+
+从「模板与扩展」新建「林间踏石」，小栖、栗栗和点点会沿高低不同的组件散步。打开「桌面宠物 → 预览散步」可立即试走一次。轻柔模式会留出较长的休息时间，活泼模式更常出门。散步结束会自己回家。
+
+已有宠物的场景升级后默认开启「自由散步」和「伙伴互动」，可分别关闭。没有宠物的场景保持原样。安静模式、锁定位置、关闭主题动效或系统减少动态效果时暂停走动。散步只在已应用桌面和全屏预览中运行，布局编辑时保持原位。
+
+选择「桌面宠物 → 新建伙伴时光」，可以先试三只宠物和六个组件。轻点宠物，拖到组件上停靠，按住 Alt 自由放置，按 Esc 取消。启动专注钟，宠物会安静打盹。宠物设置按场景和屏幕保存，可改名、调节节奏或锁定位置。所有行为均在本地运行。
+
+在「模板与扩展」里点「浮光看板」，可新建一个使用冰川玻璃的场景。原场景保留。鼠标在底部主题色块稍停即可预览，移开或按 Esc 返回，单击应用。拖动组件按住 Alt 可暂时关闭吸附。若需要安静的界面，可以在「外观主题」关闭界面过渡动画。
+
+「随主题」「雾面」「透晶」「哑光」会同步调整模糊、阴影和不透明度。完整玻璃效果需要开启主题壁纸或导入本地图片并开启主题壁纸。透明桌面层不会采集系统壁纸或其他窗口的内容。
+
+快速开始
+
+1. 首次启动只打开工作台。点击「一键整理」，选择桌面或其他文件夹，在新场景中预览分类。
+2. 点击「应用到桌面」。启用主题壁纸会暂时遮住原有系统图标。关闭主题壁纸可以保留系统桌面。
+3. 通过系统托盘或 Ctrl + Alt + D 再次打开工作台。Ctrl + Alt + H 显示或收起桌面层。
+   如遇按键冲突，打开「偏好设置 → 全局快捷键」，选择「功能键」。Ctrl + Shift + F10 打开工作台，F11 配合相同修饰键显隐桌面层，F1 到 F9 切换场景。
+4. 「窗口与图标」提供手动排列、场景绑定和单步还原。图标重排需要允许手动排列，DeskScene 不会自动更改系统设置。
+5. 从托盘退出程序后再更新或卸载。程序数据位于 %APPDATA%\studio.deskscene.desktop。卸载保留这些数据。
+
+Restore positions
+
+Energy saver is on by default under 偏好设置 → 常规 → 节能模式. Hover the clock to see seconds. Focus timers still show seconds. Pets rest longer between walks.
+
+Since 1.4.0, DeskScene records accessible icon and window positions locally on first launch. Existing backups are preserved. Choose 恢复原始桌面 in the sidebar or tray to hide the overlay and restore items DeskScene moved. The original layout is independent of scene history. Automatic restoration on normal quit is off by default. Enable it in 偏好设置 → 原始桌面 → 退出时自动还原. Closing the editor to the tray keeps the current arrangement. Reconnect the original display, check access or unminimize an affected window before retrying. Closed windows are never reopened.
+
+Login and background
+
+Choose 偏好设置 → 启动与后台 → 开机自动启动 to opt in for the current account. 静默启动 keeps the editor hidden on login. Enable 启动时显示桌面组件 and select a scene to show widgets and pets. Launching manually opens the editor. Startup skips system icon and window placement rules.
+
+Quick start
+
+Try 模板与扩展 → 林间踏石 for a stepped route. In 桌面宠物 select 预览散步 to start a single visit. 自由散步 controls automatic outings and 伙伴互动 controls greetings. Both default to on for existing pets. Calm mode, a position lock or reduced motion stops roaming. Pets return to their home positions after each outing.
+
+Choose 桌面宠物 → 新建伙伴时光 to try the three companions. Click to pet, drag to perch, hold Alt for free placement or press Escape to cancel. Start a focus timer to let them nap. All reactions run locally.
+
+Extract the entire portable folder and run DeskScene.exe alongside WebView2Loader.dll. The per-user installer adds a Start menu shortcut. Choose x64 for Intel/AMD or ARM64 for Windows on ARM. Use 64-bit Windows 10 or 11 with the Evergreen WebView2 Runtime. This build is unsigned and has been cross-compiled on macOS.
+
+Choose 一键整理 to organize a folder, then 应用到桌面 to display the scene. Ctrl + Alt + D opens the editor and Ctrl + Alt + H toggles the overlay. An alternative in 偏好设置 uses Ctrl + Shift with F10, F11 and F1–F9. Native icon and window moves are separate operations with independent restore controls. Exit from the tray before updating. The user database stays in %APPDATA%\studio.deskscene.desktop.

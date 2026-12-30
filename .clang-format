@@ -1,0 +1,6 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 105
+ObjCSpaceAfterProperty: true
+SortIncludes: Never
+AllowShortFunctionsOnASingleLine: Empty

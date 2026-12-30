@@ -1,0 +1,79 @@
+{
+  "format": "deskscene",
+  "version": 1,
+  "name": "枫色书桌",
+  "theme": {
+    "name": "红枫书页",
+    "art": "ink",
+    "sky": "#f5e2ce",
+    "haze": "#f2efdd",
+    "horizon": "#e6d4bd",
+    "peak": "#ad9183",
+    "foot": "#4b403e",
+    "panel": "#fffaf2",
+    "text": "#352620",
+    "accent": "#8b3828",
+    "alpha": 90,
+    "radius": 5,
+    "blur": 22,
+    "shadow": 6,
+    "icons": "mono",
+    "font": "serif",
+    "motion": true
+  },
+  "wallpaper": true,
+  "layouts": [
+    {
+      "panels": [
+        {
+          "kind": "files",
+          "title": "参考书目",
+          "x": 0.04,
+          "y": 0.06,
+          "w": 0.26,
+          "h": 0.65,
+          "layout": "list",
+          "category": "document",
+          "source": "none"
+        },
+        {
+          "kind": "files",
+          "title": "书签",
+          "x": 0.04,
+          "y": 0.75,
+          "w": 0.26,
+          "h": 0.19,
+          "layout": "shelf",
+          "source": "pins",
+          "size": 32
+        },
+        {
+          "kind": "extension",
+          "title": "写作计划",
+          "x": 0.68,
+          "y": 0.06,
+          "w": 0.28,
+          "h": 0.25,
+          "plugin": {
+            "version": 1,
+            "title": "我的里程碑",
+            "author": "DeskScene",
+            "glyph": "coffee",
+            "headline": "{{remaining}} 天",
+            "caption": "{{text}}",
+            "footer": "{{date}}",
+            "alignment": "center"
+          }
+        },
+        {
+          "kind": "note",
+          "title": "今日摘录",
+          "x": 0.68,
+          "y": 0.35,
+          "w": 0.28,
+          "h": 0.59
+        }
+      ]
+    }
+  ]
+}

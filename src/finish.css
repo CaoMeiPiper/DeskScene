@@ -1,0 +1,611 @@
+:root {
+  --glide: cubic-bezier(0.21, 0.85, 0.25, 1);
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' stitchTiles='stitch' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect filter='url(%23p)' width='100%25' height='100%25' opacity='.95'/%3E%3C/svg%3E");
+}
+/* The editor, native surface and thumbnails share a material. The highlights
+   are separate from the background to keep text and glyphs razor sharp. */
+.finish-frost,
+.finish-matte,
+.finish-crystal {
+  --grain: 0.09;
+  --sheen: 0.25;
+  --bevel: 0.83;
+  --saturation: 143%;
+  --depth: 20px;
+  --reflection: 0.08;
+  --ambient: 8px;
+  --chrome: color-mix(in srgb, var(--tone) 70%, var(--ink));
+  --surface-line: color-mix(in srgb, var(--ink) 12%, transparent);
+  --tint-wash: color-mix(in srgb, var(--tone) 10%, transparent);
+  --control-radius: min(13px, calc(4px + var(--radius) * 0.32));
+  --day-glow: color-mix(in srgb, var(--tone) 15%, transparent);
+  --ring: color-mix(in srgb, var(--tone) 65%, var(--ink));
+}
+.finish-crystal {
+  --grain: 0.034;
+  --sheen: 0.36;
+  --bevel: 0.96;
+  --saturation: 158%;
+  --depth: 26px;
+  --reflection: 0.16;
+  --ambient: 13px;
+}
+.finish-matte {
+  --grain: 0.13;
+  --sheen: 0.028;
+  --bevel: 0.35;
+  --saturation: 104%;
+  --depth: 12px;
+  --reflection: 0;
+  --ambient: 5px;
+}
+.dark-material {
+  --chrome: color-mix(in srgb, var(--tone) 86%, var(--ink));
+  --tint-wash: color-mix(in srgb, var(--tone) 15%, transparent);
+}
+.art-pixel {
+  --grain: 0;
+  --control-radius: 1px;
+}
+.art-ink {
+  --chrome: var(--tone);
+  --grain: 0.16;
+}
+.art-grid {
+  --saturation: 150%;
+}
+.material {
+  --face-opacity: var(--tile-alpha, var(--opacity));
+  --reflect: calc(var(--glint) * var(--reflection));
+  --frost: blur(calc(var(--blur) * var(--blur-multiplier, 1))) saturate(var(--saturation));
+  --border-light: rgb(255 255 255 / calc(var(--bevel) * var(--glint)));
+  --lip: rgb(255 255 255 / calc(var(--bevel) * var(--glint) * 0.42));
+  --cast: color-mix(in srgb, var(--shadow-hue) 48%, #071320);
+  --cast-alpha: color-mix(in srgb, var(--cast) calc(100% * var(--shade)), transparent);
+  --lift: 0px;
+  color: var(--ink);
+  background-color: color-mix(in srgb, var(--tile-color, var(--board)) var(--face-opacity), transparent);
+  background-image: linear-gradient(
+    137deg,
+    rgb(255 255 255 / calc(var(--sheen) * var(--glint))) 0%,
+    rgb(255 255 255 / var(--reflect)) 31%,
+    transparent 59%,
+    rgb(255 255 255 / calc(var(--reflect) * 0.85)) 100%
+  );
+  box-shadow:
+    inset 0 1.4px 0 var(--border-light),
+    inset 1px 0 0 var(--lip),
+    inset -1px -1px 0 var(--lip),
+    inset 0 0 var(--ambient) rgb(255 255 255 / var(--reflect)),
+    0 1px 2px color-mix(in srgb, var(--cast-alpha) 54%, transparent),
+    0 calc(var(--depth) * 0.54 + var(--lift)) calc(var(--depth) * 1.8 + var(--lift))
+      calc(-0.42 * var(--depth)) var(--cast-alpha);
+  transition:
+    box-shadow var(--settle) var(--glide),
+    background-color var(--settle) var(--glide),
+    color var(--duration) ease,
+    transform var(--settle) var(--glide);
+}
+/* Keep the standard declaration independent of the WebKit fallback in the
+   production stylesheet. Some optimizers otherwise retain only the prefix. */
+@supports (-webkit-backdrop-filter: blur(1px)) {
+  .material {
+    -webkit-backdrop-filter: var(--frost);
+  }
+}
+.material {
+  backdrop-filter: var(--frost);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .material {
+    --face-opacity: max(86%, var(--tile-alpha, var(--opacity)));
+  }
+}
+.bare-desktop .material {
+  /* A transparent WebView cannot sample another application's pixels. */
+  --face-opacity: max(var(--tile-alpha), 70%);
+  --depth: 10px;
+}
+.material:before,
+.material:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  border-radius: inherit;
+}
+.material:before {
+  background: var(--paper-grain) repeat;
+  opacity: var(--grain);
+  z-index: -1;
+}
+.material:after {
+  padding: 1px;
+  background: linear-gradient(138deg, var(--border-light) 5%, transparent 41%, transparent 58%, var(--lip));
+  -webkit-mask:
+    linear-gradient(white 0 0) content-box,
+    linear-gradient(white 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(white 0 0) content-box,
+    linear-gradient(white 0 0);
+  mask-composite: exclude;
+}
+@supports not (mask-composite: exclude) {
+  .material:after {
+    display: none;
+  }
+}
+.miniscene .material {
+  --depth: 7px;
+  --ambient: 4px;
+  --grain: 0;
+  --lift: 0px;
+}
+.miniscene .mini-tile {
+  --blur-multiplier: 0.12;
+}
+.miniscene .material:before,
+.miniscene .material:after {
+  display: none;
+}
+.tiny-day {
+  white-space: nowrap;
+  line-height: 1.3;
+  opacity: 0.8;
+  letter-spacing: -0.01em;
+}
+.desktop-canvas .box-panel .wicon {
+  display: grid;
+  place-items: center;
+  color: var(--chrome);
+  flex: none;
+}
+.headbar .wicon svg {
+  stroke-width: 1.85;
+}
+.desktop-canvas .box-panel .wtitle {
+  font-size: 1.03em;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+.desktop-canvas .box-panel .headbar {
+  font-weight: 610;
+}
+.desktop-canvas .box-panel .head-actions button,
+.desktop-canvas .box-panel .fbar button {
+  color: var(--ink);
+  opacity: 0.76;
+  transition:
+    background var(--duration),
+    opacity var(--duration),
+    transform var(--duration) var(--glide);
+}
+.desktop-canvas .box-panel .head-actions button:hover,
+.desktop-canvas .box-panel .fbar button:hover {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .box-panel :is(.head-actions, .fbar, .gripper) {
+    transition:
+      opacity var(--duration) ease,
+      transform var(--duration) var(--glide);
+  }
+  .box-panel:not(:hover, :focus-within, .chosen, .fold, .pop) :is(.head-actions, .fbar, .gripper) {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  .box-panel.lifted :is(.head-actions, .fbar) {
+    opacity: 0;
+  }
+}
+.desktop-canvas .glass-body :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.desktop-canvas .box-panel .headbar .gripper {
+  pointer-events: none;
+}
+.desktop-canvas .box-panel :is(.head-actions, .fbar, .widget) button:active {
+  transform: scale(0.94);
+}
+.desktop-canvas .box-panel.lifted .glass-body {
+  --lift: 10px;
+  transform: translateY(-2px) scale(1.012);
+  transition:
+    transform var(--duration) var(--glide),
+    box-shadow var(--duration) ease;
+}
+.desktop-canvas .box-panel.dragging .glass-body {
+  cursor: grabbing;
+}
+.desktop-canvas .guide {
+  pointer-events: none;
+  position: absolute;
+  z-index: 190;
+  animation: guide-in 100ms ease-out;
+}
+@keyframes guide-in {
+  from {
+    opacity: 0;
+  }
+}
+.guide i {
+  display: block;
+  position: absolute;
+  background: rgb(249 255 255 / 0.95);
+  box-shadow:
+    0 0 0 0.65px color-mix(in srgb, var(--tone) 73%, transparent),
+    0 1px 4px #181b381a;
+  border-radius: 2px;
+}
+.along-x,
+.along-x i {
+  width: 1px;
+}
+.along-y,
+.along-y i {
+  height: 1px;
+}
+.guide i:before,
+.guide i:after {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  content: '';
+  background: white;
+  box-shadow: 0 0 0 1px var(--tone);
+}
+.along-x i:before,
+.along-x i:after {
+  left: -1.5px;
+}
+.along-y i:before,
+.along-y i:after {
+  top: -1.5px;
+}
+.along-x i:after {
+  bottom: 0;
+}
+.along-y i:after {
+  right: 0;
+}
+.desktop-canvas .snap-dots {
+  opacity: 0.34;
+  animation: guide-in 145ms ease-out;
+}
+.desktop-canvas .size-tip {
+  bottom: 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 15px;
+}
+.desktop-canvas .back-btn {
+  border-radius: 30px;
+  opacity: 0.73;
+  font-size: 12px;
+  font-weight: 540;
+  transition:
+    background-color var(--duration),
+    opacity var(--duration);
+  box-shadow:
+    inset 0 0 0 1px #ffffff2b,
+    0 2px 8px #1422431c;
+  color: white;
+  background: color-mix(in srgb, var(--foot) 42%, #101c34);
+  border: 1px solid #ffffff29;
+}
+.desktop-canvas .back-btn:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+.desktop-canvas .back-btn.quiet {
+  opacity: 0;
+  pointer-events: none;
+}
+.horizon-leave-active {
+  z-index: 1;
+  transition: opacity var(--settle) ease;
+}
+.horizon-leave-to {
+  opacity: 0;
+}
+.zoom .desktop-canvas {
+  border-radius: 0;
+}
+.app-shell:not(.motion-off) .quick-themes button,
+.app-shell:not(.motion-off) .pick-theme .miniscene,
+.app-shell:not(.motion-off) .template-card,
+.app-shell:not(.motion-off) :is(.btn, .icon, .rail-link, .subtle, .popup-action) {
+  transition:
+    color 0.14s,
+    background-color 0.15s,
+    box-shadow 0.24s var(--glide),
+    transform 0.19s var(--glide),
+    border-color 0.15s;
+}
+.app-shell:not(.motion-off)
+  :is(.btn, .icon, .subtle, .popup-action, .template-card, .rail-link):active:not(:disabled) {
+  transform: scale(0.975);
+}
+.app-shell:not(.motion-off) .pick-theme:hover .miniscene,
+.app-shell:not(.motion-off) .template-card:hover {
+  transform: translateY(-2px);
+}
+.app-shell:not(.motion-off) :is(.modal, .floating, .f-card) {
+  animation: enter-tool 0.19s var(--glide);
+}
+@keyframes enter-tool {
+  from {
+    opacity: 0.1;
+    translate: 0 5px;
+    scale: 0.99;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+.app-shell.motion-off *,
+.app-shell.motion-off ::after,
+.app-shell.motion-off ::before {
+  transition: none !important;
+  animation: none !important;
+}
+.app-shell.motion-off .quick-themes button {
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .quick-themes button,
+  .app-shell .pick-theme .miniscene,
+  .app-shell .template-card,
+  .app-shell :is(.btn, .icon, .rail-link, .subtle, .popup-action):active,
+  .app-shell .entry:hover .badge-file {
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .desktop-canvas .box-panel.lifted .glass-body,
+  .desktop-canvas .material button:active {
+    transform: none !important;
+  }
+}
+.noeffects *,
+.noeffects *:before,
+.noeffects *:after {
+  transition: none !important;
+  animation: none !important;
+}
+.noeffects .box-panel.lifted .glass-body,
+.noeffects .material button:active {
+  transform: none !important;
+}
+
+.art-grid .bigtime,
+.art-pixel .bigtime {
+  font-weight: 650;
+  font-size: clamp(25px, min(17.3cqw, 30cqh), 105px);
+}
+.art-grid .widget .dial,
+.art-pixel .widget .dial {
+  display: none;
+}
+.art-grid .seconds-display,
+.art-pixel .seconds-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: var(--tone);
+  font-size: clamp(16px, 7cqw, 36px);
+  padding: 5% 6%;
+  border: 1px solid var(--tint-wash);
+  background: var(--tint-wash);
+  border-radius: var(--control-radius);
+}
+.art-grid .bigtime {
+  text-shadow: 0 0 22px var(--tone);
+}
+.art-ink .bigtime {
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.art-ink .headbar .wicon {
+  color: var(--board);
+  background: var(--chrome);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 2px var(--chrome),
+    inset 0 0 0 3px var(--board);
+  padding: 4px;
+}
+.art-ink .headbar .wicon svg {
+  width: 14px;
+  height: 14px;
+}
+.art-ink .headbar .wtitle {
+  letter-spacing: 0.11em;
+}
+.art-ink .material {
+  border: 1px solid color-mix(in srgb, var(--ink) 23%, transparent);
+}
+.art-plain .material {
+  border: 1px solid var(--surface-line);
+}
+.art-plain .material .headbar {
+  margin: 0 12px 6px;
+  padding-left: 0;
+  padding-right: 66px;
+  border-bottom: 1px solid var(--surface-line);
+}
+.art-plain .material .wicon {
+  color: var(--ink);
+}
+.art-plain .type-files .material .headbar {
+  padding-right: 114px;
+}
+.art-plain .box-panel .headbar .wtitle {
+  letter-spacing: 0.038em;
+}
+.art-forest .material {
+  border-radius: var(--radius) min(var(--radius), 16px);
+}
+.art-forest .mini-tile,
+.art-forest .preview-tile {
+  border-radius: 11% 6%;
+}
+.art-forest .box-panel.chosen::after {
+  border-radius: calc(var(--radius) + 4px) min(calc(var(--radius) + 4px), 20px);
+}
+.art-forest .material .wicon,
+.art-sakura .material .wicon {
+  width: 25px;
+  height: 25px;
+  background: var(--tint-wash);
+  border-radius: 50%;
+}
+.art-sakura .material {
+  background-image:
+    radial-gradient(ellipse at 100% 0, #ffdeef80, transparent 64%),
+    linear-gradient(145deg, #fff5, transparent 46%);
+}
+.art-sakura .material .wicon {
+  background: color-mix(in srgb, white 50%, transparent);
+  border-radius: 45% 55% 40% 60%;
+}
+.art-orbit .material {
+  border: 1px solid color-mix(in srgb, var(--tone) 34%, transparent);
+  background-image: radial-gradient(ellipse at 108% -10%, var(--day-glow), transparent 58%);
+}
+.art-orbit .material .wtitle {
+  letter-spacing: 0.08em;
+}
+.art-orbit .dial-fill {
+  stroke: var(--tone);
+}
+.art-night .material .headbar .wicon {
+  filter: drop-shadow(0 0 5px var(--tone));
+}
+.art-grid .material {
+  border: 1px solid color-mix(in srgb, var(--tone) 52%, transparent);
+  box-shadow:
+    0 0 19px color-mix(in srgb, var(--tone) calc(58% * var(--shade)), transparent),
+    inset 0 0 23px #61ffff0d;
+  background-image: linear-gradient(116deg, #27ffd70b, transparent 48%, #ff7eff13);
+}
+.art-grid .material:after {
+  background: linear-gradient(90deg, var(--tone), transparent 14%, transparent 80%, var(--horizon));
+  padding: 2px;
+}
+.art-grid .headbar .wtitle {
+  color: var(--tone);
+  font-weight: 560;
+}
+.art-pixel .material {
+  border: 3px solid var(--ink);
+  box-shadow:
+    5px 5px color-mix(in srgb, var(--foot) calc(500% * var(--shade)), transparent),
+    inset 0 4px #fff8;
+  background-image: none;
+}
+.miniscene.art-pixel .material {
+  border-width: 1px;
+  box-shadow: 2px 2px var(--foot);
+}
+.art-pixel .widget button.play {
+  border-radius: 0;
+  box-shadow: 3px 3px var(--ink);
+}
+.art-pixel .material .wicon {
+  color: var(--tone);
+}
+.art-pixel .material .wicon svg {
+  stroke-width: 2.5;
+}
+.art-dunes .material {
+  --grain: 0.16;
+  background-image: linear-gradient(150deg, #fff1d761, transparent 50%, #fbac851f);
+}
+.art-dunes .headbar .wicon {
+  color: var(--tone);
+}
+.art-aurora .material {
+  background-image:
+    radial-gradient(ellipse at -4% -11%, #ffffff70, transparent 54%),
+    linear-gradient(124deg, #92edff25, transparent 45%, #b2aaff29 75%, #ffffff50);
+}
+.art-aurora .headbar .wicon {
+  color: var(--tone);
+  background: color-mix(in srgb, var(--board) 56%, transparent);
+  box-shadow:
+    inset 0 1px 0 #fffa,
+    0 2px 5px #143cb715;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+}
+.desktop-canvas .box-panel:is(.fold) .headbar {
+  margin-block: 0;
+  border-bottom: 0;
+}
+.desktop-canvas.art-plain .box-panel .material .headbar {
+  margin: 0;
+  padding-left: 14px;
+}
+.desktop-canvas .box-panel .fbar {
+  z-index: 2;
+}
+@container tile (max-width:230px) {
+  .desktop-canvas.art-plain .box-panel .material .headbar {
+    padding-left: 9px;
+    padding-right: 57px;
+  }
+  .desktop-canvas.art-plain .type-files:not(.fold) .material .headbar {
+    padding-right: 101px;
+  }
+  .desktop-canvas .box-panel .headbar .wicon {
+    display: none;
+  }
+}
+
+.widget-content-enter-active,
+.widget-content-leave-active {
+  flex: 0 0 max(0px, calc(var(--panel-height) - 44px)) !important;
+  pointer-events: none;
+}
+.widget-content-enter-active {
+  transition: opacity 145ms ease 54ms;
+}
+.widget-content-leave-active {
+  transition: opacity 96ms ease;
+}
+.widget-content-enter-from,
+.widget-content-leave-to {
+  opacity: 0;
+}
+.widget-content-leave-active .fbar {
+  visibility: hidden;
+}
+.noeffects .entry:is(:hover, :active) .badge-file {
+  transform: none !important;
+}
+.dark-material .badge-file.outline .badge-glyph {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: var(--control-radius);
+}
+.dark-material .badge-file.outline .badge-glyph svg {
+  color: color-mix(in srgb, currentColor 42%, #f0f9ff);
+}
+.dark-material .w-countdown input[type='date'] {
+  color-scheme: dark;
+}
