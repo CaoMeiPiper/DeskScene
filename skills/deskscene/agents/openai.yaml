@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeskScene"
+  short_description: "Design importable DeskScene layouts, themes and pets"
+  default_prompt: "用 $deskscene 生成一份可导入的夜航专注场景，左侧待办，中间时钟，右侧 40 分钟番茄钟，三只宠物各守一张卡片。"

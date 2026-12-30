@@ -2,7 +2,7 @@
 
 <h1 align="center">DeskScene</h1>
 <p align="center">把常用文件放在手边，让三只小伙伴陪你专注。</p>
-<p align="center"><a href="docs/README.en.md">English</a> · <a href="docs/GUIDE.md">使用说明</a> · <a href="docs/COMPANIONS.md">桌面宠物</a> · <a href="community/README.md">分享模板</a> · <a href="docs/DEVELOPMENT.md">本地开发</a></p>
+<p align="center"><a href="docs/README.en.md">English</a> · <a href="#agent-一键导入">Agent 一键导入</a> · <a href="docs/GUIDE.md">使用说明</a> · <a href="docs/COMPANIONS.md">桌面宠物</a> · <a href="community/README.md">分享模板</a> · <a href="docs/DEVELOPMENT.md">本地开发</a></p>
 
 ![Windows 11 实录，小栖从待办经随手记跳上时钟，和栗栗蹭蹭再回家](docs/images/steps.gif)
 
@@ -11,6 +11,32 @@
 把下载目录放进六个自动刷新的分区，再给阅读、编程和演示各留一套桌面。切换时，分区、组件和主题一起切换。原始文件留在原来的目录里。
 
 DeskScene 面向 **macOS 和 Windows**。应用本地运行，不需要账号、订阅、云端服务或大模型密钥。当前工作台提供简体中文界面。开头的动图来自 Windows 11 ARM64 虚拟机中实际运行的桌面层。
+
+## Agent 一键导入
+
+用一句话描述桌面，让 Agent 生成可导入的场景文件。[预览「夜航专注」](docs/images/night-shift.jpg) · [获取示例 JSON](skills/deskscene/assets/night-shift.json) · [查看 Skill 内容](skills/deskscene/SKILL.md)
+
+**在 Codex 里安装**，把这句话发给它即可。
+
+```text
+请用 $skill-installer 从 https://github.com/CaoMeiPiper/DeskScene/tree/main/skills/deskscene 安装 deskscene 技能。
+```
+
+**其他客户端**可选择[在 Cursor 打开安装提示](https://cursor.com/link/prompt?text=%E8%AF%B7%E6%A3%80%E6%9F%A5%20https%3A%2F%2Fgithub.com%2FCaoMeiPiper%2FDeskScene%2Ftree%2Fmain%2Fskills%2Fdeskscene%EF%BC%8C%E4%B8%BA%E5%BD%93%E5%89%8D%E9%A1%B9%E7%9B%AE%E7%9A%84%20Cursor%20%E5%AE%89%E8%A3%85%20deskscene%20Skill%E3%80%82%E5%A6%82%E6%9E%9C%E5%B7%B2%E6%9C%89%E5%90%8C%E5%90%8D%E6%8A%80%E8%83%BD%EF%BC%8C%E8%AF%B7%E5%85%88%E6%8F%90%E7%A4%BA%E6%88%91%E3%80%82)，或[下载 Skill ZIP](https://raw.githubusercontent.com/CaoMeiPiper/DeskScene/main/skills/deskscene.zip) 上传到 Claude 等支持自定义技能的客户端。
+
+**也可以在项目目录运行一条命令**，需要 Node.js 22.20+ 和 Git。将 `codex` 换成 `claude-code` 或 `cursor` 可指定其他 Agent。`-y` 会跳过安装确认，已有同名技能时请先备份。
+
+```sh
+npx skills@1.13.1 add CaoMeiPiper/DeskScene --skill deskscene -a codex -p -y
+```
+
+装好后，在新对话里试试这句话。
+
+> 用 DeskScene 生成「夜航专注」场景 JSON。左边是待办，中间是时钟，右边是 40 分钟番茄钟。用星夜毛玻璃主题，三只桌宠各守一张卡片。
+
+在 DeskScene 打开 **模板与扩展 → 导入场景**，选择生成的 `.json`。确认后会新增独立场景，满意再点 **应用到桌面**。Skill 供 Agent 使用，桌面应用需单独安装。也可以直接导入上方的示例 JSON。[详细步骤与双屏示例](docs/GUIDE.md#用-agent-生成场景)
+
+## 节能与启动
 
 **1.4.1 默认开启节能模式。** 时钟悬停时才显示秒数，番茄钟保留秒级计时，宠物在散步之间多休息一会儿。Windows 工作台收起后暂停预览和轮询。可在 **偏好设置 → 常规** 切换。[使用说明](docs/GUIDE.md#节省常驻资源) · [测量与回归](docs/PERFORMANCE.md)
 

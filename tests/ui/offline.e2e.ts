@@ -30,6 +30,34 @@ test('open the distributed HTML from disk with the network switched off', async 
   expect(exceptions).toEqual([])
 })
 
+test('import the Agent Skill scene offline, keep the previous scene and start a focus session', async ({
+  page,
+  context,
+}) => {
+  await context.setOffline(true)
+  await page.goto(pathToFileURL(resolve('dist/DeskScene.html')).href)
+  const scenes = page.locator('.scene-link')
+  await expect(page.locator('.box-panel')).toHaveCount(4)
+  const before = await scenes.count()
+  const original = await page.locator('h1').innerText()
+  await page.getByTitle('模板与扩展', { exact: true }).click()
+  const picker = page.waitForEvent('filechooser')
+  await page.getByRole('button', { name: '导入场景', exact: true }).click()
+  await (await picker).setFiles(resolve('skills/deskscene/assets/night-shift.json'))
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('3 个组件，1 个显示器布局')
+  await dialog.getByRole('button', { name: '导入', exact: true }).click()
+  await expect(page.locator('h1')).toHaveText('夜航专注')
+  await expect(scenes).toHaveCount(before + 1)
+  await expect(page.locator('.companion [data-charm="night"]')).toHaveCount(3)
+  await expect(page.locator('.w-pomodoro .timer')).toHaveText('40:00')
+  await page.locator('.w-pomodoro .play').click()
+  await expect(page.locator('.companion .pose-sleep')).toHaveCount(3)
+  await page.locator('.w-pomodoro [title="重置"]').click()
+  await scenes.filter({ hasText: original }).click()
+  await expect(page.locator('.box-panel')).toHaveCount(4)
+})
+
 test('one-click companions playground starts offline, reacts and keeps its own workspace', async ({
   page,
   context,

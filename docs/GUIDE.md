@@ -12,6 +12,25 @@
 
 **在 Windows 上使用**　在 Windows「设置 → 系统 → 系统信息」查看系统类型。Intel 或 AMD 的 64 位电脑用 `x64`，Windows on ARM 用 `arm64`。在 64 位 Windows 10 或 11 上，运行 `setup.exe` 结尾的安装包，或把 `portable.zip` 完整解压后打开 `DeskScene.exe`。保留同目录中的 `WebView2Loader.dll`。需要微软 [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。安装包和应用都未做 Authenticode 签名。安装程序为当前用户在 `%LOCALAPPDATA%\Programs\DeskScene` 下安装，创建开始菜单入口。安装版和免安装版使用同一份用户数据。升级或卸载前从系统托盘退出，卸载将保留本机配置。详见 [1.4.1 常驻资源与启动测试](PERFORMANCE.md) 和 [1.4.0 还原回归记录](UTM.md)。
 
+## 用 Agent 生成场景
+
+如果只想体验布局，打开[夜航专注示例](../skills/deskscene/assets/night-shift.json)，点击 GitHub 文件右上方的 **Download raw file** 下载 JSON，直接从下面第 3 步开始。
+
+1. 选择[一种方式安装 Skill](../README.md#agent-一键导入)。Codex 可以用内置的 `$skill-installer`。Cursor 链接会预填一条请求，检查后再发送。支持 ZIP 的客户端可以直接上传 [deskscene.zip](https://raw.githubusercontent.com/CaoMeiPiper/DeskScene/main/skills/deskscene.zip)。使用终端时，`-p` 指定当前项目，`-y` 跳过 Skills CLI 确认。若已改过同名技能，请先备份。首次运行时 npm 可能会询问是否下载工具。
+2. 在已安装技能的项目或客户端新开对话，描述屏幕、组件、主题和宠物。可以附上一份脱敏导出的 JSON，让 Agent 只改某一处。请保留原文件，另外保存生成的 `.json`。使用外部 Agent 时，请避免发送私人路径、笔记和真实工作区。
+3. 在 **模板与扩展 → 场景模板 → 导入场景** 选择 JSON。夜航专注会显示「3 个组件，1 个显示器布局」。点 **导入**，在工作台检查新场景。原场景仍在侧栏。ZIP 供 Agent 安装，DeskScene 读取的是 JSON。
+4. 点击番茄钟的 **开始**，三只宠物会一起打盹。点 **重置** 唤醒它们。桌面版可用 **应用到桌面**，离线试玩页可用 **全屏预览**。
+
+![夜航专注，三只宠物分别停在待办、时钟和番茄钟上](images/night-shift.jpg)
+
+*图中的三条待办是在离线预览中添加的示例。导入时待办清单为空。*
+
+**想试试双屏？** 把下面这句话发给 Agent。
+
+> 用 DeskScene 把夜航专注改成双屏场景。主屏保留三张卡片和宠物，副屏左边放日历，右边放便签。保留系统壁纸，另存为 night-dual.json。
+
+导入时应看到 5 个组件和 2 个显示器布局。只有一块屏幕时，第二套布局会保留到连接新屏幕。文件夹需要在本机选择。Skill 只提供生成规则和样例，不会让 DeskScene 常驻一个 Agent 服务。
+
 ## 开机自动启动
 
 打开 **偏好设置 → 启动与后台**。新装时开机自启、启动时显示桌面组件均关闭。静默启动默认勾选，只有启用开机自启后才生效。登录项按当前用户登记，安装、升级、导入主题和回滚工作区都不会主动登记。

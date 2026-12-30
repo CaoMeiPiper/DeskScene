@@ -32,6 +32,34 @@ test.each(examples('themes'))('community theme $path loads', ({ file }) => {
 test('sample GitHub activity decodes offline', () => {
   expect(activityData(examples('examples')[0].file).activity.length).toBe(371)
 })
+test('the standalone Agent Skill template round-trips without folder or placement bindings', () => {
+  const raw = JSON.parse(readFileSync('skills/deskscene/assets/night-shift.json', 'utf8'))
+  const original = importScene(raw)
+  const copy = importScene(share(original, true))
+  expect(copy.id).not.toBe(original.id)
+  for (const scene of [original, copy]) {
+    expect(scene).toMatchObject({
+      name: '夜航专注',
+      theme: { art: 'night', finish: 'frost' },
+      icons: 'off',
+      windows: [],
+    })
+    const { panels, pets } = scene.layouts.main
+    expect(panels.map((p) => p.kind)).toEqual(['tasks', 'clock', 'pomodoro'])
+    expect(panels[2]).toMatchObject({ minutes: 40, seconds: 2400 })
+    expect(panels.every((p) => p.source === 'none' && !p.pins.length && !p.tasks.length && !p.text)).toBe(
+      true,
+    )
+    expect(pets).toMatchObject({
+      enabled: true,
+      linked: true,
+      roam: true,
+      social: true,
+      members: ['cat', 'panda', 'bot'],
+    })
+    pets!.members.forEach((id, i) => expect(pets!.homes[id]?.tile).toBe(panels[i].id))
+  }
+})
 test('dragging between desktop layers preserves concurrent additions and never duplicates', () => {
   const b = { x: 0, y: 0, w: 0.25, h: 0.25 }
   const from = panel('files', b, 'A', { pins: ['A', 'B'] })

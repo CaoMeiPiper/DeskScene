@@ -1,12 +1,36 @@
 # DeskScene
 
-[中文](../README.md) · [Building from source](DEVELOPMENT.md) · [Example scenes](../community/scenes)
+[中文](../README.md) · [Agent quick start](#agent-quick-start) · [Building from source](DEVELOPMENT.md) · [Example scenes](../community/scenes)
 
 DeskScene is a local desktop organizer for macOS and Windows. Arrange live views of your folders next to a clock, a to-do list or a timer. Save a different scene for each way you use the same display. No sign-in, subscription, model API or hosted service is required.
 
 ![The cat bounds across a note to the clock and nuzzles a red panda. Recorded on Windows 11 ARM64.](images/steps.gif)
 
 [Stepped layout](images/windows-terraces.png) · [High five](images/windows-high-five.png) · [Passing a star](images/windows-starlight.png) · [All 11 costumes](images/windows-friend-themes.png) · [Companion controls](images/windows-stroll-settings.png) · [Panel movement](images/tour.gif)
+
+## Agent quick start
+
+Describe your desktop and have your agent create a scene file. [Preview Night Shift](images/night-shift.jpg) · [Try the sample JSON](../skills/deskscene/assets/night-shift.json) · [Read the skill](../skills/deskscene/SKILL.md)
+
+**Codex** users can paste this request into a chat.
+
+```text
+Use $skill-installer to install the deskscene skill from https://github.com/CaoMeiPiper/DeskScene/tree/main/skills/deskscene
+```
+
+[Open the installation prompt in Cursor](https://cursor.com/link/prompt?text=Review%20https%3A%2F%2Fgithub.com%2FCaoMeiPiper%2FDeskScene%2Ftree%2Fmain%2Fskills%2Fdeskscene%20and%20install%20the%20deskscene%20skill%20for%20Cursor%20in%20this%20project.%20Ask%20before%20replacing%20an%20existing%20skill.) or [download the skill ZIP](https://raw.githubusercontent.com/CaoMeiPiper/DeskScene/main/skills/deskscene.zip) for Claude or another client that accepts custom skill archives. Review the prompt or archive before confirming.
+
+**Terminal** users can install in the current project with Node.js 22.20+ and Git. Replace `codex` with `claude-code` or `cursor` as needed. The command skips the Skills CLI confirmation, so back up any local edits to a skill of the same name first.
+
+```sh
+npx skills@1.13.1 add CaoMeiPiper/DeskScene --skill deskscene -a codex -p -y
+```
+
+In a new chat, try this prompt.
+
+> Use DeskScene to create a Night Shift scene JSON with a to-do list on the left, a clock in the middle and a 40-minute focus timer on the right. Use frosted glass under a night sky and give each panel a different pet.
+
+Open **模板与扩展 → 导入场景** in DeskScene and choose the generated `.json`. Confirm **导入** to add it as a separate scene. Select **应用到桌面** when you want it on your desktop. The optional skill leaves your desktop and the application installation untouched. To try the example without an agent, download the sample JSON above and import it the same way.
 
 ## Login and background
 

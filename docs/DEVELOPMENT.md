@@ -15,6 +15,10 @@ npm run desktop
 
 桌面开发模式会自行启动本地 Vite 服务。只看界面可运行 `npm run dev`。自包含浏览器版使用 `npm run preview:file` 构建，输出到 `dist/DeskScene.html` 和 `dist/DeskScene-Pets.html`。后者通过单独的内存构建加载 [试玩入口](../scripts/pets-showroom.mjs)，首次启动即进入伙伴时光，不会覆盖普通预览的存储。只构建试玩文件可用 `npm run preview:pets`。每次正式打包会重新生成 dist，请将需要保留的单文件预览复制到其他位置。
 
+## 更新 Agent Skill
+
+[技能说明](../skills/deskscene/SKILL.md)和[夜航专注](../skills/deskscene/assets/night-shift.json)独立于应用构建。修改后运行 `python3 scripts/pack-skill.py` 重新生成供客户端下载的 ZIP，再用 `python3 scripts/pack-skill.py --check` 检查一致性。新增技能资源时同步更新打包脚本的文件清单。用下方单元测试和离线界面测试检查真实导入、存取和宠物联动。
+
 ## 测试
 
 ```sh
